@@ -1,0 +1,66 @@
+{
+  "manifestVersion": "1.0",
+  "businessName": "KANHAIYA EYE CARE & OPTICAL",
+  "notes": "All generated images are illustrative only. Do not use as real photographs of the store, staff, owner, or customers. Place the client-supplied shop front photograph at /images/shop-front.jpg and set BUSINESS_CONFIG.shopFrontImage in src/config/business.ts.",
+  "shopFront": {
+    "expectedPath": "/images/shop-front.jpg",
+    "status": "PENDING_CLIENT_FILE",
+    "illustrativeOnly": false
+  },
+  "assets": [
+    {
+      "id": "hero-eyewear",
+      "path": "/images/hero-eyewear.jpg",
+      "category": "homepage-hero-banner",
+      "illustrativeOnly": true,
+      "dimensions": "16:9",
+      "priority": true,
+      "usage": "Homepage hero banner & OpenGraph preview"
+    },
+    {
+      "id": "frame-panto-tortoise",
+      "path": "/images/frame-panto-tortoise.jpg",
+      "category": "optical-frames",
+      "illustrativeOnly": true,
+      "dimensions": "4:3",
+      "priority": false,
+      "usage": "Acetate eyewear & eyeglasses catalog"
+    },
+    {
+      "id": "frame-rect-titanium",
+      "path": "/images/frame-rect-titanium.jpg",
+      "category": "premium-eyeglasses",
+      "illustrativeOnly": true,
+      "dimensions": "4:3",
+      "priority": false,
+      "usage": "Titanium frames & kids eyewear catalog"
+    },
+    {
+      "id": "sunglasses-amber",
+      "path": "/images/sunglasses-amber.jpg",
+      "category": "sunglasses",
+      "illustrativeOnly": true,
+      "dimensions": "4:3",
+      "priority": false,
+      "usage": "Sunglasses & prescription sunglasses catalog"
+    },
+    {
+      "id": "contact-lenses",
+      "path": "/images/contact-lenses.jpg",
+      "category": "contact-lenses",
+      "illustrativeOnly": true,
+      "dimensions": "4:3",
+      "priority": false,
+      "usage": "Contact lenses & care accessories"
+    },
+    {
+      "id": "eye-exam-clinic",
+      "path": "/images/eye-exam-clinic.jpg",
+      "category": "eye-examination-equipment",
+      "illustrativeOnly": true,
+      "dimensions": "16:11",
+      "priority": false,
+      "usage": "Eye testing section & services page"
+    }
+  ]
+}

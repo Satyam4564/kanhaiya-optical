@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  slug           String      @unique
+  name           String
+  brand          String
+  category       String      // EYEGLASSES | SUNGLASSES | CONTACT_LENSES | KIDS_EYEWEAR | ACCESSORIES
+  frameShape     String      // ROUND | RECTANGLE | AVIATOR | CAT_EYE | SQUARE | WAYFARER | RIMLESS | LENS_PACK
+  material       String      // ACETATE | TITANIUM | STAINLESS_STEEL | TR90 | HYDROGEL | MICROFIBER
+  gender         String      // UNISEX | MEN | WOMEN | KIDS
+  priceInr       Int
+  compareAtInr   Int?
+  sku            String      @unique
+  stockCount     Int         @default(15)
+  frameWidthMm   Int         @default(138)
+  lensWidthMm    Int         @default(50)
+  bridgeWidthMm  Int         @default(18)
+  templeLengthMm Int         @default(142)
+  fitSize        String      @default("Medium")
+  badge          String?     // BESTSELLER | NEW_ARRIVAL | CLINICAL_PICK | LIMITED
+  featured       Boolean     @default(false)
+  description    String
+  clinicalNotes  String?
+  variantsJson   String      // JSON array of { name: string, hex: string, imageUrl: string }
+  imageUrl       String
+  reviews        Review[]
+  orderItems     OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([category])
+  @@index([featured])
+}
+
+model LensPackage {
+  id             String      @id @default(cuid())
+  slug           String      @unique
+  name           String
+  tier           String      // ESSENTIAL | BLUE_SHIELD | PHOTOCHROMIC | PROGRESSIVE_HD | ZERO_POWER
+  indexValue     String      // 1.56 | 1.60 | 1.67 | 1.74
+  priceInr       Int
+  warrantyMonths Int         @default(12)
+  coatingsJson   String      // JSON array of coating strings
+  description    String
+  recommendedFor String
+  sortOrder      Int         @default(0)
+  orderItems     OrderItem[]
+  createdAt      DateTime    @default(now())
+}
+
+model Appointment {
+  id            String   @id @default(cuid())
+  bookingCode   String   @unique
+  patientName   String
+  phone         String
+  email         String?
+  age           Int?
+  serviceType   String   // COMPREHENSIVE_EYE_EXAM | CONTACT_LENS_FITTING | KIDS_VISION_SCREENING | FRAME_STYLING_CONSULT | PRESCRIPTION_CHECK
+  preferredDate String   // YYYY-MM-DD
+  timeSlot      String   // e.g. "10:30 AM"
+  notes         String?
+  status        String   @default("CONFIRMED") // CONFIRMED | COMPLETED | CANCELLED | RESCHEDULED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([preferredDate, timeSlot])
+  @@index([bookingCode])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  orderNumber    String      @unique
+  customerName   String
+  phone          String
+  email          String
+  addressLine    String
+  city           String
+  state          String
+  pincode        String
+  deliveryMethod String      // STORE_PICKUP | HOME_DELIVERY
+  paymentMethod  String      // PAY_AT_STORE | UPI_ON_DELIVERY | CARD_ONLINE
+  paymentStatus  String      @default("PENDING") // PENDING | PAID
+  orderStatus    String      @default("PLACED") // PLACED | LENS_LAB | QUALITY_CHECK | READY | DELIVERED | CANCELLED
+  subtotalInr    Int
+  lensTotalInr   Int         @default(0)
+  discountInr    Int         @default(0)
+  shippingInr    Int         @default(0)
+  totalInr       Int
+  promoCode      String?
+  notes          String?
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([orderNumber])
+  @@index([orderStatus])
+}
+
+model OrderItem {
+  id               String       @id @default(cuid())
+  orderId          String
+  order            Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product      @relation(fields: [productId], references: [id])
+  productName      String
+  variantColor     String
+  quantity         Int
+  unitPriceInr     Int
+  lensPackageId    String?
+  lensPackage      LensPackage? @relation(fields: [lensPackageId], references: [id])
+  lensPackageName  String?
+  lensPriceInr     Int          @default(0)
+  visionType       String       @default("FRAME_ONLY") // FRAME_ONLY | ZERO_POWER | SINGLE_VISION | BIFOCAL_PROGRESSIVE
+  prescriptionJson String?      // JSON object with OD/OS SPH, CYL, AXIS, ADD, PD, mode
+}
+
+model ContactInquiry {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  subject   String
+  message   String
+  status    String   @default("NEW") // NEW | REPLIED | CLOSED
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  authorName String
+  rating     Int
+  title      String
+  comment    String
+  verified   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  @@index([productId])
+}
